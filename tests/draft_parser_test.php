@@ -25,6 +25,7 @@ use assignfeedback_aidraft\local\draft_parser;
  * @category   test
  * @copyright  2026 Martin Kiragu <sirmartins6@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \assignfeedback_aidraft\local\draft_parser
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(\assignfeedback_aidraft\local\draft_parser::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\assignfeedback_aidraft\local\draft::class)]

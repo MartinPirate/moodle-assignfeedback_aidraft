@@ -27,6 +27,7 @@ use assignfeedback_aidraft\tests\aidraft_test_trait;
  * @category   test
  * @copyright  2026 Martin Kiragu <sirmartins6@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \assign_feedback_aidraft
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(\assign_feedback_aidraft::class)]
 final class feedback_plugin_test extends \advanced_testcase {

@@ -1,6 +1,6 @@
 # AI-assisted feedback for Moodle assignments (`assignfeedback_aidraft`)
 
-**Requirements:** Moodle 4.5 LTS to 5.0 (core AI subsystem) · PHP 8.2+ · **Maturity:** Beta (0.1.0) · [![Moodle plugin CI](https://github.com/MartinPirate/moodle-assignfeedback_aidraft/actions/workflows/moodle-ci.yml/badge.svg)](https://github.com/MartinPirate/moodle-assignfeedback_aidraft/actions/workflows/moodle-ci.yml)
+**Requirements:** Moodle 5.0 (core AI subsystem) · PHP 8.2+ · **Maturity:** Beta (0.1.0) · [![Moodle plugin CI](https://github.com/MartinPirate/moodle-assignfeedback_aidraft/actions/workflows/moodle-ci.yml/badge.svg)](https://github.com/MartinPirate/moodle-assignfeedback_aidraft/actions/workflows/moodle-ci.yml)
 
 **Needs an AI provider:** any core `aiprovider_*` instance with the *Generate text* action (OpenAI,
 Azure AI, Ollama, ...). The plugin sends nothing until a provider is configured and the tutor
@@ -40,7 +40,7 @@ feedback more consistent and faster to return.
 | Prompt safety | The submission is fenced and the model is told to treat it as data. No marks are suggested. Every model string is HTML-escaped before it reaches the editor. |
 | Bounded input | Tone is validated against a list. The word limit (50 to 800) and submission cap (500 to 60,000 chars) are clamped. Long submissions are cut at a word boundary and the model is told they were truncated. The brief is capped at 4,000 chars. Only `.docx` files up to 10 MB with `document.xml` up to 5 MB are read (zip-bomb guard). |
 
-## Which core_ai API it uses (Moodle 4.5+, tested on 5.0.12)
+## Which core_ai API it uses (Moodle 5.0, tested on 5.0.12)
 
 - `core_ai\manager` obtained with `\core\di::get(\core_ai\manager::class)` (injected, so tests mock it).
 - The core action `core_ai\aiactions\generate_text(contextid, userid, prompttext)` sent through
@@ -49,6 +49,9 @@ feedback more consistent and faster to return.
   reads `response_generate_text::get_response_data()['generatedcontent']` and `model`.
 - `manager::is_action_available(generate_text::class)` decides whether the button appears.
 - `manager::get_user_policy_status()` / `core_ai/policy` + `core_ai/policymodal` handle policy acceptance.
+
+Moodle 4.5 shipped an earlier version of this API (several `manager` methods were static), so the
+plugin requires Moodle 5.0.
 
 It is a feedback subplugin, not an `aiplacement_*`, so it calls the manager directly as a consumer of
 the core action. It needs no custom action class.
@@ -101,8 +104,8 @@ Any provider that supports `generate_text` works, because the plugin only talks 
 **Demo / offline provider.** `demo/aiprovider_aidraftdemo` is a tiny real `aiprovider_*` plugin. It
 answers `generate_text` locally and deterministically from the prompt, with no network call and no
 key. It exists so the demo and screenshots go through the real core_ai path. To use it, symlink it
-to `ai/provider/aidraftdemo` and run the upgrade. It is not part of the plugin and is never installed
-by the ZIP installer. The seed script creates an enabled instance of it.
+to `ai/provider/aidraftdemo` and run the upgrade. It is not part of the plugin: it lives only in the
+Git repository and is left out of the release ZIP. The seed script creates an enabled instance of it.
 **Do not use it in production.** To switch to a real provider, disable or delete the "Local demo
 provider (offline)" instance and enable OpenAI, Azure AI or Ollama on the same page. The plugin needs
 no change.

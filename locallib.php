@@ -28,8 +28,6 @@ use assignfeedback_aidraft\local\prompt_builder;
 use core_external\external_single_structure;
 use core_external\external_value;
 
-defined('MOODLE_INTERNAL') || die();
-
 /**
  * Feedback plugin that lets a tutor start from an AI draft, and never shows unreviewed AI text to students.
  *

@@ -26,6 +26,7 @@ use assignfeedback_aidraft\local\submission_context;
  * @category   test
  * @copyright  2026 Martin Kiragu <sirmartins6@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \assignfeedback_aidraft\local\prompt_builder
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(\assignfeedback_aidraft\local\prompt_builder::class)]
 final class prompt_builder_test extends \basic_testcase {

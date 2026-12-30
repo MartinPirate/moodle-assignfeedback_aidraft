@@ -30,6 +30,7 @@ use mod_assign\privacy\assign_plugin_request_data;
  * @category   test
  * @copyright  2026 Martin Kiragu <sirmartins6@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \assignfeedback_aidraft\privacy\provider
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(\assignfeedback_aidraft\privacy\provider::class)]
 final class provider_test extends \mod_assign\tests\provider_testcase {

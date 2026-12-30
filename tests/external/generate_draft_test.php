@@ -27,6 +27,7 @@ use core_external\external_api;
  * @category   test
  * @copyright  2026 Martin Kiragu <sirmartins6@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \assignfeedback_aidraft\external\generate_draft
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(\assignfeedback_aidraft\external\generate_draft::class)]
 final class generate_draft_test extends \advanced_testcase {

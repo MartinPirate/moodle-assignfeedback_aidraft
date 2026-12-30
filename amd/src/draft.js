@@ -180,6 +180,25 @@ define([
     };
 
     /**
+     * Ask the tutor whether to replace the feedback they have already typed.
+     *
+     * @return {Promise} Resolves true to replace, false to keep the current text.
+     */
+    var confirmReplace = function() {
+        return Str.get_strings([
+            {key: 'confirm:replacetitle', component: 'assignfeedback_aidraft'},
+            {key: 'confirm:replace', component: 'assignfeedback_aidraft'},
+            {key: 'confirm:replacebutton', component: 'assignfeedback_aidraft'},
+        ]).then(function(s) {
+            return Notification.saveCancelPromise(s[0], s[1], s[2]);
+        }).then(function() {
+            return true;
+        }, function() {
+            return false;
+        });
+    };
+
+    /**
      * Call the web service and insert the result.
      *
      * @param {HTMLElement} panel
@@ -192,37 +211,49 @@ define([
         setBusy(button, true);
         var pending = M.util.js_pending('assignfeedback_aidraft_generate');
 
+        var result = null;
+        var editor = null;
         return Ajax.call([{
             methodname: 'assignfeedback_aidraft_generate_draft',
             args: {cmid: parseInt(panel.dataset.cmid, 10), userid: parseInt(panel.dataset.userid, 10)},
-        }])[0].then(function(result) {
-            return getEditor(form).then(function(editor) {
-                if (!editor.textarea) {
-                    throw new Error('Feedback editor not found');
-                }
-                var doInsert = function() {
-                    insertDraft(editor, result.html);
-                    return markAsDraft(panel, form, result);
-                };
-                if (currentText(editor) === '') {
-                    return doInsert();
-                }
-                return Str.get_strings([
-                    {key: 'confirm:replacetitle', component: 'assignfeedback_aidraft'},
-                    {key: 'confirm:replace', component: 'assignfeedback_aidraft'},
-                    {key: 'confirm:replacebutton', component: 'assignfeedback_aidraft'},
-                ]).then(function(s) {
-                    return Notification.saveCancelPromise(s[0], s[1], s[2]).then(doInsert, function() {
-                        return null;
-                    });
-                });
-            });
+        }])[0].then(function(response) {
+            result = response;
+            return getEditor(form);
+        }).then(function(found) {
+            editor = found;
+            if (!editor.textarea) {
+                throw new Error('Feedback editor not found');
+            }
+            return currentText(editor) === '' ? true : confirmReplace();
+        }).then(function(replace) {
+            if (!replace) {
+                return null;
+            }
+            insertDraft(editor, result.html);
+            return markAsDraft(panel, form, result);
         }).catch(function(error) {
             showError(panel, (error && (error.message || error.error)) || String(error));
         }).then(function() {
             setBusy(button, false);
             pending();
             return null;
+        });
+    };
+
+    /**
+     * Show the core_ai policy modal; generate once the tutor accepts.
+     *
+     * @param {HTMLElement} panel
+     * @param {HTMLElement} button
+     * @return {Promise}
+     */
+    var showPolicyModal = function(panel, button) {
+        return PolicyModal.create().then(function(modal) {
+            modal.getModal().on(CustomEvents.events.activate, modal.getActionSelector('save'), function() {
+                panel.dataset.policyaccepted = '1';
+                generate(panel, button);
+            });
+            return modal;
         });
     };
 
@@ -237,16 +268,7 @@ define([
         var tutorid = parseInt(panel.dataset.tutorid, 10);
         Policy.preconfigurePolicyState(tutorid, panel.dataset.policyaccepted === '1');
         return Policy.getPolicyStatus(tutorid).then(function(accepted) {
-            if (accepted) {
-                return generate(panel, button);
-            }
-            return PolicyModal.create().then(function(modal) {
-                modal.getModal().on(CustomEvents.events.activate, modal.getActionSelector('save'), function() {
-                    panel.dataset.policyaccepted = '1';
-                    generate(panel, button);
-                });
-                return modal;
-            });
+            return accepted ? generate(panel, button) : showPolicyModal(panel, button);
         }).catch(Notification.exception);
     };
 

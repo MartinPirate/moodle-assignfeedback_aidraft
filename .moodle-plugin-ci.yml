@@ -1,0 +1,5 @@
+# The demo/ folder holds a separate, optional offline AI provider used for demos and screenshots.
+# It is not part of this plugin (and is left out of release ZIPs), so CI checks skip it.
+filter:
+  notPaths:
+    - demo

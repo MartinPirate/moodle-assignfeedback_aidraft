@@ -27,6 +27,9 @@ use assignfeedback_aidraft\tests\aidraft_test_trait;
  * @category   test
  * @copyright  2026 Martin Kiragu <sirmartins6@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \assignfeedback_aidraft\local\drafter
+ * @covers \assignfeedback_aidraft\local\context_collector
+ * @covers \assignfeedback_aidraft\local\audit_log
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(\assignfeedback_aidraft\local\drafter::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\assignfeedback_aidraft\local\context_collector::class)]
