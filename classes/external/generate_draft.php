@@ -56,8 +56,10 @@ class generate_draft extends external_api {
         global $USER, $CFG;
         require_once($CFG->dirroot . '/mod/assign/locallib.php');
 
-        ['cmid' => $cmid, 'userid' => $userid] = self::validate_parameters(self::execute_parameters(),
-            ['cmid' => $cmid, 'userid' => $userid]);
+        ['cmid' => $cmid, 'userid' => $userid] = self::validate_parameters(
+            self::execute_parameters(),
+            ['cmid' => $cmid, 'userid' => $userid]
+        );
 
         [$course, $cm] = get_course_and_cm_from_cmid($cmid, 'assign');
         $context = \context_module::instance($cm->id);

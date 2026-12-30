@@ -38,7 +38,8 @@ class draft_accepted extends \core\event\base {
 
     #[\Override]
     public function get_description() {
-        return "The user with id '{$this->userid}' reviewed and released AI-assisted feedback for the user with id '{$this->relateduserid}' " .
+        return "The user with id '{$this->userid}' reviewed and released AI-assisted feedback " .
+            "for the user with id '{$this->relateduserid}' " .
             "in the assignment with course module id '{$this->contextinstanceid}'.";
     }
 

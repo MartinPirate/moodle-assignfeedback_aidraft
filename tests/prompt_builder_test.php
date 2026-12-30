@@ -35,7 +35,9 @@ final class prompt_builder_test extends \basic_testcase {
      * @param string $submission
      * @return submission_context
      */
-    protected function context(string $submission = 'Kenyan SMEs should start with a distributor partnership.'): submission_context {
+    protected function context(
+        string $submission = 'Kenyan SMEs should start with a distributor partnership.'
+    ): submission_context {
         return new submission_context(
             "Assignment: Market entry essay\n\nWrite 600 words on entering the Ugandan market.",
             'guide',

@@ -27,41 +27,69 @@ defined('MOODLE_INTERNAL') || die();
 use assignfeedback_aidraft\local\prompt_builder;
 
 if ($ADMIN->fulltree) {
-    $settings->add(new admin_setting_heading('assignfeedback_aidraft/providerinfo', '',
+    $settings->add(new admin_setting_heading(
+        'assignfeedback_aidraft/providerinfo',
+        '',
         get_string('settings:providerinfo', 'assignfeedback_aidraft', (object) [
             'providers' => (new moodle_url('/admin/settings.php', ['section' => 'aiprovider']))->out(),
             'policy' => (new moodle_url('/ai/policy_acceptance_report.php'))->out(),
-        ])));
+        ])
+    ));
 
-    $settings->add(new admin_setting_configcheckbox('assignfeedback_aidraft/default',
+    $settings->add(new admin_setting_configcheckbox(
+        'assignfeedback_aidraft/default',
         new lang_string('settings:default', 'assignfeedback_aidraft'),
-        new lang_string('settings:default_help', 'assignfeedback_aidraft'), 0));
+        new lang_string('settings:default_help', 'assignfeedback_aidraft'),
+        0
+    ));
 
-    $settings->add(new admin_setting_configcheckbox('assignfeedback_aidraft/coursedefault',
+    $settings->add(new admin_setting_configcheckbox(
+        'assignfeedback_aidraft/coursedefault',
         new lang_string('settings:coursedefault', 'assignfeedback_aidraft'),
-        new lang_string('settings:coursedefault_help', 'assignfeedback_aidraft'), 0));
+        new lang_string('settings:coursedefault_help', 'assignfeedback_aidraft'),
+        0
+    ));
 
     $tones = [];
     foreach (prompt_builder::TONES as $tone) {
         $tones[$tone] = new lang_string('tone:' . $tone, 'assignfeedback_aidraft');
     }
-    $settings->add(new admin_setting_configselect('assignfeedback_aidraft/tone',
+    $settings->add(new admin_setting_configselect(
+        'assignfeedback_aidraft/tone',
         new lang_string('settings:tone', 'assignfeedback_aidraft'),
-        new lang_string('settings:tone_help', 'assignfeedback_aidraft'), 'supportive', $tones));
+        new lang_string('settings:tone_help', 'assignfeedback_aidraft'),
+        'supportive',
+        $tones
+    ));
 
-    $settings->add(new admin_setting_configtext_with_maxlength('assignfeedback_aidraft/wordlimit',
+    $settings->add(new admin_setting_configtext_with_maxlength(
+        'assignfeedback_aidraft/wordlimit',
         new lang_string('settings:wordlimit', 'assignfeedback_aidraft'),
         new lang_string('settings:wordlimit_help', 'assignfeedback_aidraft', (object) [
             'min' => prompt_builder::MIN_WORDS, 'max' => prompt_builder::MAX_WORDS,
-        ]), 250, PARAM_INT, 5, 3));
+        ]),
+        250,
+        PARAM_INT,
+        5,
+        3
+    ));
 
-    $settings->add(new admin_setting_configtext_with_maxlength('assignfeedback_aidraft/maxsubmissionchars',
+    $settings->add(new admin_setting_configtext_with_maxlength(
+        'assignfeedback_aidraft/maxsubmissionchars',
         new lang_string('settings:maxsubmissionchars', 'assignfeedback_aidraft'),
         new lang_string('settings:maxsubmissionchars_help', 'assignfeedback_aidraft', (object) [
             'min' => prompt_builder::MIN_CHARS, 'max' => prompt_builder::MAX_CHARS,
-        ]), 12000, PARAM_INT, 7, 5));
+        ]),
+        12000,
+        PARAM_INT,
+        7,
+        5
+    ));
 
-    $settings->add(new admin_setting_configcheckbox('assignfeedback_aidraft/includefiles',
+    $settings->add(new admin_setting_configcheckbox(
+        'assignfeedback_aidraft/includefiles',
         new lang_string('settings:includefiles', 'assignfeedback_aidraft'),
-        new lang_string('settings:includefiles_help', 'assignfeedback_aidraft'), 1));
+        new lang_string('settings:includefiles_help', 'assignfeedback_aidraft'),
+        1
+    ));
 }

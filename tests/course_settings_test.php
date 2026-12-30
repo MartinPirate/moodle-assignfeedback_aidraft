@@ -75,7 +75,8 @@ final class course_settings_test extends \advanced_testcase {
 
         $this->setAdminUser();
         $form = new \course_edit_form(null, ['course' => get_course($course->id), 'category' => $category,
-            'editoroptions' => $editoroptions, 'returnto' => 0, 'returnurl' => (new \moodle_url('/course/view.php', ['id' => $course->id]))->out(false)]);
+            'editoroptions' => $editoroptions, 'returnto' => 0,
+            'returnurl' => (new \moodle_url('/course/view.php', ['id' => $course->id]))->out(false)]);
         $form->definition_after_data();
         $mform = (fn() => $this->_form)->call($form);
         $this->assertTrue($mform->elementExists(hook_callbacks::FIELD));
@@ -84,7 +85,8 @@ final class course_settings_test extends \advanced_testcase {
         $teacher = $this->getDataGenerator()->create_and_enrol($course, 'teacher'); // Non-editing teacher.
         $this->setUser($teacher);
         $form = new \course_edit_form(null, ['course' => get_course($course->id), 'category' => $category,
-            'editoroptions' => $editoroptions, 'returnto' => 0, 'returnurl' => (new \moodle_url('/course/view.php', ['id' => $course->id]))->out(false)]);
+            'editoroptions' => $editoroptions, 'returnto' => 0,
+            'returnurl' => (new \moodle_url('/course/view.php', ['id' => $course->id]))->out(false)]);
         $mform = (fn() => $this->_form)->call($form);
         $this->assertFalse($mform->elementExists(hook_callbacks::FIELD));
     }

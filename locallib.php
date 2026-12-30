@@ -152,15 +152,25 @@ class assign_feedback_aidraft extends assign_feedback_plugin {
         ];
         $mform->addElement('html', $OUTPUT->render_from_template('assignfeedback_aidraft/panel', $panel));
 
-        $mform->addElement('editor', self::EDITOR . '_editor', $this->get_name(), ['rows' => 12],
-            $this->get_editor_options());
+        $mform->addElement(
+            'editor',
+            self::EDITOR . '_editor',
+            $this->get_name(),
+            ['rows' => 12],
+            $this->get_editor_options()
+        );
         $mform->setType(self::EDITOR . '_editor', PARAM_RAW);
 
         $mform->addElement('hidden', self::LOGID, 0);
         $mform->setType(self::LOGID, PARAM_INT);
 
-        $mform->addElement('advcheckbox', self::RELEASE, '', get_string('release:label', 'assignfeedback_aidraft'),
-            ['class' => 'assignfeedback_aidraft-release']);
+        $mform->addElement(
+            'advcheckbox',
+            self::RELEASE,
+            '',
+            get_string('release:label', 'assignfeedback_aidraft'),
+            ['class' => 'assignfeedback_aidraft-release']
+        );
         $mform->addHelpButton(self::RELEASE, 'release:label', 'assignfeedback_aidraft');
         $mform->setType(self::RELEASE, PARAM_BOOL);
         $mform->setDefault(self::RELEASE, $record ? (int) $record->released : 0);
@@ -244,8 +254,13 @@ class assign_feedback_aidraft extends assign_feedback_plugin {
         if ($newlyaccepted) {
             $source = $generated ?? audit_log::get_latest_generated($assignid, $studentid);
             $ratio = $source ? audit_log::edit_ratio((string) $source->generatedtext, html_to_text($text, 0, false)) : null;
-            $acceptid = audit_log::record_accepted($assignid, $studentid, (int) $USER->id,
-                $source ? (int) $source->id : null, $ratio);
+            $acceptid = audit_log::record_accepted(
+                $assignid,
+                $studentid,
+                (int) $USER->id,
+                $source ? (int) $source->id : null,
+                $ratio
+            );
             \assignfeedback_aidraft\event\draft_accepted::create([
                 'context' => $this->assignment->get_context(),
                 'objectid' => $acceptid,
@@ -280,14 +295,16 @@ class assign_feedback_aidraft extends assign_feedback_plugin {
      * @param bool $showviewlink
      * @return string
      */
-    public function view_summary(stdClass $grade, & $showviewlink) {
+    public function view_summary(stdClass $grade, &$showviewlink) {
         $text = $this->get_released_text($grade);
         if ($text === '' && has_capability('mod/assign:grade', $this->assignment->get_context())) {
             $record = $this->get_feedback_record((int) $grade->id);
             if ($record && $record->aiassisted && !$record->released) {
                 $showviewlink = false;
-                return html_writer::span(get_string('status:pending', 'assignfeedback_aidraft'),
-                    'badge bg-warning text-dark');
+                return html_writer::span(
+                    get_string('status:pending', 'assignfeedback_aidraft'),
+                    'badge bg-warning text-dark'
+                );
             }
         }
         $short = shorten_text($text, 140);

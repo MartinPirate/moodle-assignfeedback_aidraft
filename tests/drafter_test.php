@@ -43,10 +43,16 @@ final class drafter_test extends \advanced_testcase {
         // Marking guide with two criteria.
         $this->setUser($teacher);
         $this->getDataGenerator()->get_plugin_generator('gradingform_guide')->create_instance(
-            $assign->get_context(), 'mod_assign', 'submissions', 'Essay guide', 'Guide', [
+            $assign->get_context(),
+            'mod_assign',
+            'submissions',
+            'Essay guide',
+            'Guide',
+            [
                 'Argument' => ['description' => 'Clear thesis', 'descriptionmarkers' => 'Look for a rebuttal', 'maxscore' => 10],
                 'Evidence' => ['description' => 'Uses sources', 'descriptionmarkers' => '', 'maxscore' => 10],
-            ]);
+            ]
+        );
         $this->accept_policy($teacher, $assign);
         $this->mock_ai_manager();
         $sink = $this->redirectEvents();
@@ -58,7 +64,10 @@ final class drafter_test extends \advanced_testcase {
         $prompt = $this->prompts[0];
         $this->assertStringContainsString('Assignment: Market entry essay', $prompt);
         $this->assertStringContainsString('Ugandan market', $prompt);
-        $this->assertStringContainsString('- Criterion: Argument | Clear thesis Marker notes: Look for a rebuttal | Max score 10', $prompt);
+        $this->assertStringContainsString(
+            '- Criterion: Argument | Clear thesis Marker notes: Look for a rebuttal | Max score 10',
+            $prompt
+        );
         $this->assertStringContainsString('- Criterion: Evidence', $prompt);
         $this->assertStringContainsString('partner with a Kampala distributor', $prompt);
 
@@ -90,15 +99,22 @@ final class drafter_test extends \advanced_testcase {
         $this->submit_text($assign, $student, 'Some essay text.');
         $this->setUser($teacher);
         $this->getDataGenerator()->get_plugin_generator('gradingform_rubric')->create_instance(
-            $assign->get_context(), 'mod_assign', 'submissions', 'Essay rubric', 'Rubric',
-            ['Structure and clarity' => ['Weak' => 0, 'Strong' => 5]]);
+            $assign->get_context(),
+            'mod_assign',
+            'submissions',
+            'Essay rubric',
+            'Rubric',
+            ['Structure and clarity' => ['Weak' => 0, 'Strong' => 5]]
+        );
 
         $this->accept_policy($teacher, $assign);
         $this->mock_ai_manager();
         (new drafter($assign))->generate((int) $student->id, (int) $teacher->id);
         $this->assertStringContainsString('=== MARKING CRITERIA (rubric) ===', $this->prompts[0]);
-        $this->assertStringContainsString('- Criterion: Structure and clarity | Levels: 0 = Weak; 5 = Strong | Max score 5',
-            $this->prompts[0]);
+        $this->assertStringContainsString(
+            '- Criterion: Structure and clarity | Levels: 0 = Weak; 5 = Strong | Max score 5',
+            $this->prompts[0]
+        );
     }
 
     public function test_disabled_course_blocks_generation_without_calling_ai(): void {
@@ -251,8 +267,10 @@ final class drafter_test extends \advanced_testcase {
         $fs = get_file_storage();
         $record = ['contextid' => $assign->get_context()->id, 'component' => 'assignsubmission_file',
             'filearea' => ASSIGNSUBMISSION_FILE_FILEAREA, 'itemid' => $submission->id, 'filepath' => '/'];
-        $fs->create_file_from_string($record + ['filename' => 'essay.docx'], $this->make_docx('Docx paragraph one.',
-            'Paragraph two & more.'));
+        $fs->create_file_from_string($record + ['filename' => 'essay.docx'], $this->make_docx(
+            'Docx paragraph one.',
+            'Paragraph two & more.'
+        ));
         $fs->create_file_from_string($record + ['filename' => 'scan.pdf'], '%PDF-1.4 fake');
         $GLOBALS['DB']->insert_record('assignsubmission_file', (object) ['assignment' => $assign->get_instance()->id,
             'submission' => $submission->id, 'numfiles' => 2]);

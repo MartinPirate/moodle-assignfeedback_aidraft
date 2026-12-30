@@ -30,25 +30,7 @@
 
 define('CLI_SCRIPT', true);
 
-// Work when the plugin is symlinked into Moodle (dev setups): resolve config.php from the
-// script path as invoked, not from the symlink target.
-$script = $_SERVER['SCRIPT_FILENAME'] ?? __FILE__;
-if ($script !== '' && $script[0] !== '/') {
-    $script = getcwd() . '/' . $script;
-}
-$configcandidates = [dirname($script, 6) . '/config.php', dirname(__DIR__, 5) . '/config.php'];
-$configfile = null;
-foreach ($configcandidates as $candidate) {
-    if (is_readable($candidate)) {
-        $configfile = $candidate;
-        break;
-    }
-}
-if ($configfile === null) {
-    fwrite(STDERR, "Cannot find Moodle config.php; run this from the Moodle root.\n");
-    exit(1);
-}
-require($configfile);
+require(__DIR__ . '/../../../../../config.php');
 require_once($CFG->libdir . '/clilib.php');
 require_once($CFG->dirroot . '/course/modlib.php');
 require_once($CFG->dirroot . '/mod/assign/locallib.php');
@@ -173,25 +155,47 @@ if (!$controller->is_form_defined()) {
 // Three submissions of different quality.
 $essays = [
     'student1' => <<<TXT
-<p>I recommend that the company enters Uganda through a partnership with an established local distributor rather than exporting directly or opening a subsidiary.</p>
-<p>Uganda has a population of about 47 million people and, according to the World Bank (2023), only around 45% of households have access to grid electricity. This creates strong demand for off-grid solar products, especially in rural areas. However, last-mile distribution is expensive and the company has no brand recognition in Uganda yet. A distributor such as a pay-as-you-go solar retailer already has agents in rural trading centres and understands mobile-money collections.</p>
-<p>Exporting directly would be cheaper to start but would leave the company dependent on informal traders and unable to control after-sales service. A subsidiary would give full control but requires a large investment and dealing with the Uganda Registration Services Bureau and local tax rules, which is risky for a first international move (Hill, 2021).</p>
-<p>One risk of the distributor route is lower margins, because the partner will take a share of each sale. The company can reduce this by agreeing exclusive territories for two years and revisiting the contract once sales volumes are proven.</p>
-<p>In conclusion, a distributor partnership balances cost, speed and local knowledge, and can later be upgraded to a joint venture if the market performs well.</p>
-<p>References: Hill, C. (2021). International Business. McGraw-Hill. World Bank (2023). Access to electricity (% of population) - Uganda.</p>
-TXT,
+<p>I recommend that the company enters Uganda through a partnership with an established local distributor rather than
+exporting directly or opening a subsidiary.</p>
+<p>Uganda has a population of about 47 million people and, according to the World Bank (2023), only around 45% of
+households have access to grid electricity. This creates strong demand for off-grid solar products, especially in rural
+areas. However, last-mile distribution is expensive and the company has no brand recognition in Uganda yet. A
+distributor such as a pay-as-you-go solar retailer already has agents in rural trading centres and understands
+mobile-money collections.</p>
+<p>Exporting directly would be cheaper to start but would leave the company dependent on informal traders and unable to
+control after-sales service. A subsidiary would give full control but requires a large investment and dealing with the
+Uganda Registration Services Bureau and local tax rules, which is risky for a first international move (Hill, 2021).</p>
+<p>One risk of the distributor route is lower margins, because the partner will take a share of each sale. The company
+can reduce this by agreeing exclusive territories for two years and revisiting the contract once sales volumes are
+proven.</p>
+<p>In conclusion, a distributor partnership balances cost, speed and local knowledge, and can later be upgraded to a
+joint venture if the market performs well.</p>
+<p>References: Hill, C. (2021). International Business. McGraw-Hill. World Bank (2023). Access to electricity (% of
+population) - Uganda.</p>
+TXT
+,
     'student2' => <<<TXT
-<p>The company should open its own subsidiary in Kampala because this gives the most control. Having your own office means you can make all the decisions and you do not need to share profits with anybody else.</p>
-<p>Uganda is a big market and lots of people need solar lanterns. The company is already successful in Kenya so it will probably be successful in Uganda too because the countries are next to each other and are similar.</p>
-<p>A subsidiary is also good for the brand because customers will trust a company that has a real office. The company could hire local staff which is good for the community.</p>
+<p>The company should open its own subsidiary in Kampala because this gives the most control. Having your own office
+means you can make all the decisions and you do not need to share profits with anybody else.</p>
+<p>Uganda is a big market and lots of people need solar lanterns. The company is already successful in Kenya so it will
+probably be successful in Uganda too because the countries are next to each other and are similar.</p>
+<p>A subsidiary is also good for the brand because customers will trust a company that has a real office. The company
+could hire local staff which is good for the community.</p>
 <p>Some people might say a subsidiary is expensive but the company can make the money back in a few years.</p>
-TXT,
+TXT
+,
     'student3' => <<<TXT
-<p>Market entry strategies include exporting, licensing, franchising, joint ventures and wholly owned subsidiaries. Each one has advantages and disadvantages. Exporting is the simplest because the firm keeps production at home. Joint ventures share risk with a local partner. Subsidiaries give full control but cost the most.</p>
-<p>For the solar lantern company I think a joint venture could work because a Ugandan partner would know the market, for example which districts have the lowest electricity access, and could help with import permits from the Uganda National Bureau of Standards. The Kenyan company would bring the product and the brand.</p>
-<p>On the other hand exporting could also be good because East African Community rules reduce tariffs between Kenya and Uganda, so the product would not become too expensive.</p>
+<p>Market entry strategies include exporting, licensing, franchising, joint ventures and wholly owned subsidiaries. Each
+one has advantages and disadvantages. Exporting is the simplest because the firm keeps production at home. Joint
+ventures share risk with a local partner. Subsidiaries give full control but cost the most.</p>
+<p>For the solar lantern company I think a joint venture could work because a Ugandan partner would know the market, for
+example which districts have the lowest electricity access, and could help with import permits from the Uganda National
+Bureau of Standards. The Kenyan company would bring the product and the brand.</p>
+<p>On the other hand exporting could also be good because East African Community rules reduce tariffs between Kenya and
+Uganda, so the product would not become too expensive.</p>
 <p>Overall both options are possible and the company should research more before deciding.</p>
-TXT,
+TXT
+,
 ];
 foreach ($essays as $username => $html) {
     $student = $DB->get_record('user', ['username' => $username]);

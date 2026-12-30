@@ -72,8 +72,10 @@ class draft_parser {
             return new draft([], [], '', $raw, false);
         }
 
-        $strengths = array_values(array_filter(array_map([$this, 'strip_bullet'], $sections['strengths']),
-            fn($s) => $s !== ''));
+        $strengths = array_values(array_filter(
+            array_map([$this, 'strip_bullet'], $sections['strengths']),
+            fn($s) => $s !== ''
+        ));
         $improvements = [];
         foreach ($sections['improvements'] as $line) {
             $line = $this->strip_bullet($line);

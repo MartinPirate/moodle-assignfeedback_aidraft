@@ -168,8 +168,10 @@ class prompt_builder {
      */
     public function build(submission_context $context): string {
         [$brief] = self::truncate(self::clean($context->brief), self::MAX_BRIEF_CHARS);
-        [$submission, $truncated, $removed] = self::truncate(self::clean($context->submissiontext),
-            $this->maxsubmissionchars);
+        [$submission, $truncated, $removed] = self::truncate(
+            self::clean($context->submissiontext),
+            $this->maxsubmissionchars
+        );
         $this->truncated = $truncated;
 
         $lines = [];

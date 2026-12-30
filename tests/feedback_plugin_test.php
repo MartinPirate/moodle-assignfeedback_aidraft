@@ -82,8 +82,10 @@ final class feedback_plugin_test extends \advanced_testcase {
 
         // Graders see a "not released" badge in the summary.
         $showlink = true;
-        $this->assertStringContainsString(get_string('status:pending', 'assignfeedback_aidraft'),
-            $plugin->view_summary($grade, $showlink));
+        $this->assertStringContainsString(
+            get_string('status:pending', 'assignfeedback_aidraft'),
+            $plugin->view_summary($grade, $showlink)
+        );
     }
 
     public function test_tutor_release_shows_feedback_and_audits_acceptance(): void {

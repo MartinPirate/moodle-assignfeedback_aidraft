@@ -69,12 +69,18 @@ class context_collector {
         $instance = $this->assign->get_instance();
         $context = $this->assign->get_context();
         $parts = [];
-        $parts[] = get_string('briefname', 'assignfeedback_aidraft', format_string($instance->name, true,
-            ['context' => $context]));
+        $parts[] = get_string('briefname', 'assignfeedback_aidraft', format_string(
+            $instance->name,
+            true,
+            ['context' => $context]
+        ));
         foreach ([['intro', 'introformat'], ['activity', 'activityformat']] as [$field, $format]) {
             if (!empty($instance->$field)) {
-                $html = format_text($instance->$field, $instance->$format ?? FORMAT_HTML,
-                    ['context' => $context, 'noclean' => false]);
+                $html = format_text(
+                    $instance->$field,
+                    $instance->$format ?? FORMAT_HTML,
+                    ['context' => $context, 'noclean' => false]
+                );
                 $parts[] = trim(html_to_text($html, 0, false));
             }
         }

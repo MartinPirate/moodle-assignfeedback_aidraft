@@ -1,5 +1,11 @@
 # AI-assisted feedback for Moodle assignments (`assignfeedback_aidraft`)
 
+**Requirements:** Moodle 4.5 LTS to 5.0 (core AI subsystem) · PHP 8.2+ · **Maturity:** Beta (0.1.0) · [![Moodle plugin CI](https://github.com/MartinPirate/moodle-assignfeedback_aidraft/actions/workflows/moodle-ci.yml/badge.svg)](https://github.com/MartinPirate/moodle-assignfeedback_aidraft/actions/workflows/moodle-ci.yml)
+
+**Needs an AI provider:** any core `aiprovider_*` instance with the *Generate text* action (OpenAI,
+Azure AI, Ollama, ...). The plugin sends nothing until a provider is configured and the tutor
+accepts the core AI policy.
+
 An assignment feedback plugin that gives tutors a **Draft feedback** button on the grading page.
 It sends the assignment brief, the rubric or marking-guide criteria and the student's submission
 to the AI provider configured in Moodle's core AI subsystem. Then it puts an editable draft into
@@ -60,15 +66,25 @@ It also exports and deletes the feedback and audit rows.
 
 ## Install
 
-Requires Moodle 4.5 or later (core AI subsystem). Tested on 5.0.12 with PHP 8.4.
+**From the Moodle plugins directory** (after approval): download the ZIP from
+<https://moodle.org/plugins/assignfeedback_aidraft>, or install it from *Site administration > Plugins > Install plugins*.
+
+**From a ZIP**: download the latest release ZIP from
+<https://github.com/MartinPirate/moodle-assignfeedback_aidraft/releases> and upload it under
+*Site administration > Plugins > Install plugins*. The ZIP holds a single `aidraft/` folder.
+
+**From Git**:
 
 ```bash
 cd /path/to/moodle
-git clone <this repo> mod/assign/feedback/aidraft      # or symlink it there
+git clone https://github.com/MartinPirate/moodle-assignfeedback_aidraft.git mod/assign/feedback/aidraft
 php admin/cli/upgrade.php --non-interactive
 ```
 
-Then:
+Either way, finish the install at *Site administration > Notifications* (or with the CLI upgrade above).
+
+## Configuration
+
 1. *Site administration > AI > AI providers*: create and enable a provider instance with the **Generate text** action on.
 2. *Site administration > Plugins > Activity modules > Assignment > Feedback plugins > AI-assisted feedback*: tone, word limit, submission cap, .docx reading, defaults.
 3. In a course: *Settings > AI feedback drafts*: switch it on.
@@ -85,7 +101,8 @@ Any provider that supports `generate_text` works, because the plugin only talks 
 **Demo / offline provider.** `demo/aiprovider_aidraftdemo` is a tiny real `aiprovider_*` plugin. It
 answers `generate_text` locally and deterministically from the prompt, with no network call and no
 key. It exists so the demo and screenshots go through the real core_ai path. To use it, symlink it
-to `ai/provider/aidraftdemo` and run the upgrade. The seed script creates an enabled instance of it.
+to `ai/provider/aidraftdemo` and run the upgrade. It is not part of the plugin and is never installed
+by the ZIP installer. The seed script creates an enabled instance of it.
 **Do not use it in production.** To switch to a real provider, disable or delete the "Local demo
 provider (offline)" instance and enable OpenAI, Azure AI or Ollama on the same page. The plugin needs
 no change.
@@ -138,8 +155,22 @@ in DI with a mock, and one end-to-end test runs through the real manager with th
 
 - PDF submissions are not read (see above).
 - The draft goes into this plugin's own feedback editor, not the core "Feedback comments" editor. That is deliberate: it is what lets the plugin hide unreviewed AI text from students.
-- `amd/build/draft.min.js` is a copy of the hand-written AMD source, not a Grunt build.
 - Team (group) submissions use the group's submission text. The release is per student grade.
+
+## Privacy
+
+When a tutor clicks **Draft feedback**, the assignment brief, the grading criteria and the student's
+submission text are sent to the AI provider configured in core AI (declared as the `aiprovider`
+external location; core also logs the action in `ai_action_register`). The plugin stores the draft and
+released feedback (`assignfeedback_aidraft`) and an audit row per generation and release
+(`assignfeedback_aidraft_log`: tutor, student, action, generated text, % edited). The per-course switch
+(`assignfeedback_aidraft_course`) records who changed it. The Privacy API provider
+exports and deletes them for students and tutors. Use a self-hosted provider such as Ollama to keep
+submission text inside your own infrastructure.
+
+## Issues and support
+
+Report bugs and feature requests at <https://github.com/MartinPirate/moodle-assignfeedback_aidraft/issues>.
 
 ## Licence
 

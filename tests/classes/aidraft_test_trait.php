@@ -97,14 +97,19 @@ trait aidraft_test_trait {
      * @param int $errorcode
      * @return \PHPUnit\Framework\MockObject\MockObject
      */
-    protected function mock_ai_manager(?string $reply = null, bool $available = true, bool $success = true,
-            int $errorcode = 0) {
+    protected function mock_ai_manager(
+        ?string $reply = null,
+        bool $available = true,
+        bool $success = true,
+        int $errorcode = 0
+    ) {
         $reply = $reply ?? $this->goodreply;
         $mock = $this->getMockBuilder(manager::class)->disableOriginalConstructor()
             ->onlyMethods(['is_action_available', 'process_action'])->getMock();
         $mock->method('is_action_available')->willReturnCallback(
-            fn(string $action) => $available && $action === generate_text::class);
-        $mock->method('process_action')->willReturnCallback(function($action) use ($reply, $success, $errorcode) {
+            fn(string $action) => $available && $action === generate_text::class
+        );
+        $mock->method('process_action')->willReturnCallback(function ($action) use ($reply, $success, $errorcode) {
             $this->assertInstanceOf(generate_text::class, $action);
             $this->prompts[] = $action->get_configuration('prompttext');
             if (!$success) {

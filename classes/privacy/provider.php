@@ -35,10 +35,9 @@ use mod_assign\privacy\useridlist;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class provider implements
-        \core_privacy\local\metadata\provider,
-        \mod_assign\privacy\assignfeedback_provider,
-        \mod_assign\privacy\assignfeedback_user_provider {
-
+    \core_privacy\local\metadata\provider,
+    \mod_assign\privacy\assignfeedback_provider,
+    \mod_assign\privacy\assignfeedback_user_provider {
     /** @var string Log table. */
     protected const LOG = 'assignfeedback_aidraft_log';
     /** @var string Feedback table. */
@@ -155,8 +154,11 @@ class provider implements
             }
         }
 
-        $logs = $DB->get_records(self::LOG, ['assignment' => $assign->get_instance()->id, 'studentid' => $grade->userid],
-            'timecreated ASC, id ASC');
+        $logs = $DB->get_records(
+            self::LOG,
+            ['assignment' => $assign->get_instance()->id, 'studentid' => $grade->userid],
+            'timecreated ASC, id ASC'
+        );
         $teacher = $exportdata->get_user();
         $data->audit = [];
         foreach ($logs as $log) {

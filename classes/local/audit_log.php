@@ -58,8 +58,14 @@ class audit_log {
      * @param bool $truncated
      * @return int Log id.
      */
-    public static function record_generated(int $assignid, int $studentid, int $userid, string $text,
-            ?string $model, bool $truncated): int {
+    public static function record_generated(
+        int $assignid,
+        int $studentid,
+        int $userid,
+        string $text,
+        ?string $model,
+        bool $truncated
+    ): int {
         global $DB;
         return $DB->insert_record(self::TABLE, (object) [
             'assignment' => $assignid,
@@ -83,8 +89,13 @@ class audit_log {
      * @param string $errormessage
      * @return int
      */
-    public static function record_failed(int $assignid, int $studentid, int $userid, int $errorcode,
-            string $errormessage): int {
+    public static function record_failed(
+        int $assignid,
+        int $studentid,
+        int $userid,
+        int $errorcode,
+        string $errormessage
+    ): int {
         global $DB;
         return $DB->insert_record(self::TABLE, (object) [
             'assignment' => $assignid,
@@ -107,8 +118,13 @@ class audit_log {
      * @param int|null $editratio 0-100.
      * @return int
      */
-    public static function record_accepted(int $assignid, int $studentid, int $userid, ?int $draftlogid,
-            ?int $editratio): int {
+    public static function record_accepted(
+        int $assignid,
+        int $studentid,
+        int $userid,
+        ?int $draftlogid,
+        ?int $editratio
+    ): int {
         global $DB;
         return $DB->insert_record(self::TABLE, (object) [
             'assignment' => $assignid,
@@ -149,9 +165,14 @@ class audit_log {
      */
     public static function get_latest_generated(int $assignid, int $studentid): ?\stdClass {
         global $DB;
-        $records = $DB->get_records(self::TABLE,
+        $records = $DB->get_records(
+            self::TABLE,
             ['assignment' => $assignid, 'studentid' => $studentid, 'action' => self::GENERATED],
-            'timecreated DESC, id DESC', '*', 0, 1);
+            'timecreated DESC, id DESC',
+            '*',
+            0,
+            1
+        );
         return $records ? reset($records) : null;
     }
 
@@ -184,8 +205,11 @@ class audit_log {
      * @return int
      */
     public static function edit_ratio(string $draft, string $final): int {
-        $norm = fn(string $t): string => core_text::substr(trim(preg_replace('/\s+/u', ' ', $t)), 0,
-            self::RATIO_MAX_CHARS);
+        $norm = fn(string $t): string => core_text::substr(
+            trim(preg_replace('/\s+/u', ' ', $t)),
+            0,
+            self::RATIO_MAX_CHARS
+        );
         $a = $norm($draft);
         $b = $norm($final);
         if ($a === $b) {

@@ -41,10 +41,17 @@ class hook_callbacks {
             return;
         }
         $mform = $hook->mform;
-        $mform->addElement('header', 'assignfeedback_aidraft_header',
-            get_string('coursesetting:header', 'assignfeedback_aidraft'));
-        $mform->addElement('advcheckbox', self::FIELD, get_string('coursesetting:enabled', 'assignfeedback_aidraft'),
-            get_string('coursesetting:enabled_label', 'assignfeedback_aidraft'));
+        $mform->addElement(
+            'header',
+            'assignfeedback_aidraft_header',
+            get_string('coursesetting:header', 'assignfeedback_aidraft')
+        );
+        $mform->addElement(
+            'advcheckbox',
+            self::FIELD,
+            get_string('coursesetting:enabled', 'assignfeedback_aidraft'),
+            get_string('coursesetting:enabled_label', 'assignfeedback_aidraft')
+        );
         $mform->addHelpButton(self::FIELD, 'coursesetting:enabled', 'assignfeedback_aidraft');
         $mform->setType(self::FIELD, PARAM_BOOL);
         $mform->setDefault(self::FIELD, (int) get_config('assignfeedback_aidraft', 'coursedefault'));

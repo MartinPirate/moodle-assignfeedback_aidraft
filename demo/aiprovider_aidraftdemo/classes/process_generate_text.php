@@ -90,7 +90,8 @@ class process_generate_text extends \core_ai\process_base {
 
         $out[] = "NEXT STEP:";
         $out[] = $hasreferences
-            ? "Pick the weakest paragraph and rewrite it so it makes one claim, backs it with a cited source and explains why it matters."
+            ? "Pick the weakest paragraph and rewrite it so it makes one claim, backs it with a cited source " .
+                "and explains why it matters."
             : "Find two credible sources for your main claim and add in-text citations before you submit your next draft.";
         return implode("\n", $out);
     }
@@ -115,7 +116,8 @@ class process_generate_text extends \core_ai\process_base {
                 : 'Support your main claims with specific evidence, such as data, a case study or a published source.',
             str_contains($n, 'structure'), str_contains($n, 'organis'), str_contains($n, 'clarity'),
                 str_contains($n, 'writing'), str_contains($n, 'present') => $paragraphs < 3
-                ? 'Break the answer into an introduction, two or three body paragraphs and a conclusion, each with a topic sentence.'
+                ? 'Break the answer into an introduction, two or three body paragraphs and a conclusion, ' .
+                    'each with a topic sentence.'
                 : 'Start each paragraph with a topic sentence and end with a sentence that links back to the question.',
             str_contains($n, 'argument'), str_contains($n, 'analysis'), str_contains($n, 'critical'),
                 str_contains($n, 'understanding') => 'Go one step further after each claim: say why it matters and ' .

@@ -73,8 +73,10 @@ class drafter {
      */
     public function get_unavailable_reason(int $tutorid): ?string {
         $context = $this->assign->get_context();
-        if (!has_capability('mod/assign:grade', $context, $tutorid) ||
-                !has_capability('assignfeedback/aidraft:generate', $context, $tutorid)) {
+        if (
+            !has_capability('mod/assign:grade', $context, $tutorid) ||
+                !has_capability('assignfeedback/aidraft:generate', $context, $tutorid)
+        ) {
             return 'error:nopermission';
         }
         $plugin = $this->assign->get_feedback_plugin_by_type('aidraft');
@@ -139,8 +141,13 @@ class drafter {
             $code = $response->get_errorcode();
             audit_log::record_failed($assignid, $studentid, $tutorid, $code, $response->get_errormessage());
             $errorkey = $code === 429 ? 'error:ratelimited' : ($code === -1 ? 'error:noprovider' : 'error:providerfailed');
-            throw new moodle_exception($errorkey, 'assignfeedback_aidraft', '', null,
-                $code . ': ' . $response->get_errormessage());
+            throw new moodle_exception(
+                $errorkey,
+                'assignfeedback_aidraft',
+                '',
+                null,
+                $code . ': ' . $response->get_errormessage()
+            );
         }
 
         $data = $response->get_response_data();
@@ -151,8 +158,14 @@ class drafter {
         }
 
         $model = $data['model'] ?? $response->get_model_used();
-        $logid = audit_log::record_generated($assignid, $studentid, $tutorid, $draft->to_plain_text(), $model,
-            $this->builder->was_truncated());
+        $logid = audit_log::record_generated(
+            $assignid,
+            $studentid,
+            $tutorid,
+            $draft->to_plain_text(),
+            $model,
+            $this->builder->was_truncated()
+        );
 
         \assignfeedback_aidraft\event\draft_generated::create([
             'context' => $this->assign->get_context(),
