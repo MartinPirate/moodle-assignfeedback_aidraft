@@ -2,7 +2,7 @@
 
 ![CI](https://github.com/MartinPirate/moodle-assignfeedback_aidraft/actions/workflows/moodle-ci.yml/badge.svg)
 
-**Requirements:** Moodle 5.0 (core AI subsystem) · PHP 8.2+ · **Maturity:** Beta 0.1.0
+**Requirements:** Moodle 5.0 (core AI subsystem) · PHP 8.2+ · **Maturity:** Beta 0.1.1
 
 > **Needs an AI provider.** The plugin talks only to Moodle's core AI subsystem. You need an enabled
 > `aiprovider_*` instance with the **Generate text** action (OpenAI, Azure AI, Ollama, ...). Nothing is
@@ -388,7 +388,7 @@ upgrade savepoints, Mustache lint, Grunt (zero lint warnings) and PHPUnit (fail 
 
 ## Status, limitations and roadmap
 
-**Status:** Beta (0.1.0). Works end to end on Moodle 5.0 with the core AI path; not yet listed in the
+**Status:** Beta (0.1.1). Works end to end on Moodle 5.0 with the core AI path; not yet listed in the
 Moodle plugins directory.
 
 **Limitations:**

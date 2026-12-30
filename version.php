@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'assignfeedback_aidraft';
-$plugin->version   = 2026123000;
+$plugin->version   = 2026123002;
 $plugin->requires  = 2025041400; // Moodle 5.0 (core_ai manager API as of 5.0).
 $plugin->supported = [500, 500];
 $plugin->maturity  = MATURITY_BETA;
-$plugin->release   = '0.1.0';
+$plugin->release   = '0.1.1';
