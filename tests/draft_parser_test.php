@@ -18,6 +18,8 @@ namespace assignfeedback_aidraft;
 
 use assignfeedback_aidraft\local\draft_parser;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\assignfeedback_aidraft\local\draft_parser::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\assignfeedback_aidraft\local\draft::class)]
 /**
  * Tests for turning provider replies into structured drafts.
  *
@@ -27,8 +29,6 @@ use assignfeedback_aidraft\local\draft_parser;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \assignfeedback_aidraft\local\draft_parser
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\assignfeedback_aidraft\local\draft_parser::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\assignfeedback_aidraft\local\draft::class)]
 final class draft_parser_test extends \advanced_testcase {
     public function test_parses_requested_format(): void {
         $raw = "STRENGTHS:\n- Clear thesis.\n- Good example.\nIMPROVEMENTS:\n- Argument: Address counter-arguments.\n" .

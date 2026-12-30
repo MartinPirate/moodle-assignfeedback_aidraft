@@ -20,6 +20,9 @@ use assignfeedback_aidraft\local\audit_log;
 use assignfeedback_aidraft\local\drafter;
 use assignfeedback_aidraft\tests\aidraft_test_trait;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\assignfeedback_aidraft\local\drafter::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\assignfeedback_aidraft\local\context_collector::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\assignfeedback_aidraft\local\audit_log::class)]
 /**
  * Tests for the draft orchestration: checks, core_ai call, audit trail.
  *
@@ -31,9 +34,6 @@ use assignfeedback_aidraft\tests\aidraft_test_trait;
  * @covers \assignfeedback_aidraft\local\context_collector
  * @covers \assignfeedback_aidraft\local\audit_log
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\assignfeedback_aidraft\local\drafter::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\assignfeedback_aidraft\local\context_collector::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\assignfeedback_aidraft\local\audit_log::class)]
 final class drafter_test extends \advanced_testcase {
     use aidraft_test_trait;
 

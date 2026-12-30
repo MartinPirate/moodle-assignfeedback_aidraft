@@ -23,6 +23,7 @@ use core_privacy\local\metadata\collection;
 use core_privacy\local\request\writer;
 use mod_assign\privacy\assign_plugin_request_data;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\assignfeedback_aidraft\privacy\provider::class)]
 /**
  * Privacy provider tests.
  *
@@ -32,7 +33,6 @@ use mod_assign\privacy\assign_plugin_request_data;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \assignfeedback_aidraft\privacy\provider
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\assignfeedback_aidraft\privacy\provider::class)]
 final class provider_test extends \mod_assign\tests\provider_testcase {
     use aidraft_test_trait;
 

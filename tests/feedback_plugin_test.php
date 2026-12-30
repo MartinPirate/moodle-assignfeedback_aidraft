@@ -20,6 +20,7 @@ use assignfeedback_aidraft\local\audit_log;
 use assignfeedback_aidraft\local\drafter;
 use assignfeedback_aidraft\tests\aidraft_test_trait;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\assign_feedback_aidraft::class)]
 /**
  * Tests for the human-in-the-loop release rule in the feedback plugin.
  *
@@ -29,7 +30,6 @@ use assignfeedback_aidraft\tests\aidraft_test_trait;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \assign_feedback_aidraft
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\assign_feedback_aidraft::class)]
 final class feedback_plugin_test extends \advanced_testcase {
     use aidraft_test_trait;
 

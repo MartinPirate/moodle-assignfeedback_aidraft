@@ -19,6 +19,8 @@ namespace assignfeedback_aidraft;
 use assignfeedback_aidraft\local\course_settings;
 use assignfeedback_aidraft\local\hook_callbacks;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\assignfeedback_aidraft\local\course_settings::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\assignfeedback_aidraft\local\hook_callbacks::class)]
 /**
  * Tests for the per-course switch and its course-form hooks.
  *
@@ -29,8 +31,6 @@ use assignfeedback_aidraft\local\hook_callbacks;
  * @covers \assignfeedback_aidraft\local\course_settings
  * @covers \assignfeedback_aidraft\local\hook_callbacks
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\assignfeedback_aidraft\local\course_settings::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\assignfeedback_aidraft\local\hook_callbacks::class)]
 final class course_settings_test extends \advanced_testcase {
     public function test_default_and_upsert(): void {
         global $DB;

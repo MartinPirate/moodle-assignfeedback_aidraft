@@ -19,6 +19,7 @@ namespace assignfeedback_aidraft\external;
 use assignfeedback_aidraft\tests\aidraft_test_trait;
 use core_external\external_api;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\assignfeedback_aidraft\external\generate_draft::class)]
 /**
  * Tests for the generate_draft web service, including a full run through core_ai with the
  * offline demo provider when it is installed.
@@ -29,7 +30,6 @@ use core_external\external_api;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \assignfeedback_aidraft\external\generate_draft
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\assignfeedback_aidraft\external\generate_draft::class)]
 final class generate_draft_test extends \advanced_testcase {
     use aidraft_test_trait;
 
